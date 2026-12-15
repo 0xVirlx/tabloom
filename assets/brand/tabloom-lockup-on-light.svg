@@ -1,14 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" width="960" height="260" role="img" aria-label="tabloom">
-  <rect width="960" height="260" fill="#E9E6DA"/>
-  <g transform="translate(48 40) scale(0.335)">
-  <rect x="56" y="56" width="400" height="400" fill="none" stroke="#1F1C15" stroke-width="20"/>
-  <line x1="56" y1="152" x2="456" y2="152" stroke="#1F1C15" stroke-width="12"/>
-  <rect x="96" y="92" width="20" height="20" fill="rgba(31,28,21,0.38)"/>
-  <rect x="132" y="92" width="20" height="20" fill="rgba(31,28,21,0.38)"/>
-  <rect x="176" y="216" width="160" height="160" fill="#2F5FD8"/>
-  <rect x="256" y="296" width="80" height="80" fill="#E9E6DA"/>
-  <rect x="360" y="216" width="12" height="160" fill="#E0A53F"/>
+  <rect width="960" height="260" fill="#F2EFE7"/>
+  <g transform="translate(36.67 53.08) scale(0.3021)">
+  <rect x="64" y="56" width="384" height="72" fill="#12120E"/>
+  <rect x="216" y="128" width="80" height="256" fill="#12120E"/>
+  <rect x="64" y="216" width="384" height="56" fill="#2C55C8"/>
+  <rect x="216" y="384" width="80" height="56" fill="#D99B38"/>
   </g>
-  <text x="248" y="156" font-family="'IBM Plex Mono', 'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="84" letter-spacing="10" fill="#1F1C15">tabloom</text>
-  <text x="252" y="204" font-family="'IBM Plex Mono', 'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="18" letter-spacing="4" fill="rgba(31,28,21,0.38)">REAL BROWSER · MCP</text>
+  <text x="216" y="152" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="70" letter-spacing="8" fill="#12120E">tabloom</text>
+  <text x="220" y="194" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" letter-spacing="3.4" fill="#5C574B">REAL BROWSER · MCP</text>
 </svg>

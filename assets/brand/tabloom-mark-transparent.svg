@@ -1,10 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="tabloom">
   
-  <rect x="56" y="56" width="400" height="400" fill="none" stroke="#E8E8EC" stroke-width="20"/>
-  <line x1="56" y1="152" x2="456" y2="152" stroke="#E8E8EC" stroke-width="12"/>
-  <rect x="96" y="92" width="20" height="20" fill="rgba(232,232,236,0.38)"/>
-  <rect x="132" y="92" width="20" height="20" fill="rgba(232,232,236,0.38)"/>
-  <rect x="176" y="216" width="160" height="160" fill="#6D95FF"/>
-  <rect x="256" y="296" width="80" height="80" fill="#0D0D0F"/>
-  <rect x="360" y="216" width="12" height="160" fill="#E0A53F"/>
+  <rect x="64" y="56" width="384" height="72" fill="#EDEDEF"/>
+  <rect x="216" y="128" width="80" height="256" fill="#EDEDEF"/>
+  <rect x="64" y="216" width="384" height="56" fill="#5B86FF"/>
+  <rect x="216" y="384" width="80" height="56" fill="#D99B38"/>
 </svg>

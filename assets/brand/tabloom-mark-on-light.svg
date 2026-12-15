@@ -1,10 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="tabloom">
-  <rect width="512" height="512" fill="#E9E6DA"/>
-  <rect x="56" y="56" width="400" height="400" fill="none" stroke="#1F1C15" stroke-width="20"/>
-  <line x1="56" y1="152" x2="456" y2="152" stroke="#1F1C15" stroke-width="12"/>
-  <rect x="96" y="92" width="20" height="20" fill="rgba(31,28,21,0.38)"/>
-  <rect x="132" y="92" width="20" height="20" fill="rgba(31,28,21,0.38)"/>
-  <rect x="176" y="216" width="160" height="160" fill="#2F5FD8"/>
-  <rect x="256" y="296" width="80" height="80" fill="#E9E6DA"/>
-  <rect x="360" y="216" width="12" height="160" fill="#E0A53F"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="tabloom on paper">
+  <rect width="512" height="512" fill="#F2EFE7"/>
+  <rect x="64" y="56" width="384" height="72" fill="#12120E"/>
+  <rect x="216" y="128" width="80" height="256" fill="#12120E"/>
+  <rect x="64" y="216" width="384" height="56" fill="#2C55C8"/>
+  <rect x="216" y="384" width="80" height="56" fill="#D99B38"/>
 </svg>

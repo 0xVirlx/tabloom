@@ -1,20 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-label="tabloom">
-  <rect width="1280" height="340" fill="#0D0D0F"/>
-  <rect x="28.5" y="28.5" width="1223" height="283" fill="#141416" stroke="#303032" stroke-width="1"/>
-  <text x="72" y="84" font-family="'IBM Plex Mono', 'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="4.6" fill="rgba(232,232,236,0.62)">RUST RELAY + MV3 EXTENSION</text>
-  <g transform="translate(72 112) scale(0.34)">
-  <rect x="56" y="56" width="400" height="400" fill="none" stroke="#E8E8EC" stroke-width="20"/>
-  <line x1="56" y1="152" x2="456" y2="152" stroke="#E8E8EC" stroke-width="12"/>
-  <rect x="96" y="92" width="20" height="20" fill="rgba(232,232,236,0.38)"/>
-  <rect x="132" y="92" width="20" height="20" fill="rgba(232,232,236,0.38)"/>
-  <rect x="176" y="216" width="160" height="160" fill="#6D95FF"/>
-  <rect x="256" y="296" width="80" height="80" fill="#141416"/>
-  <rect x="360" y="216" width="12" height="160" fill="#E0A53F"/>
+  <rect width="1280" height="340" fill="#0F0F12"/>
+  <rect x="24.5" y="24.5" width="1231" height="291" fill="none" stroke="#2E2E34" stroke-width="1"/>
+  <text x="88" y="78" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12" letter-spacing="4" fill="#9A9AA4">RUST RELAY · MV3 EXTENSION · MCP STDIO</text>
+  <text x="1192" y="78" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12" letter-spacing="4" fill="#7F7F8A" text-anchor="end">0.1.0</text>
+  <g transform="translate(72.0 114.0) scale(0.25)">
+  <rect x="64" y="56" width="384" height="72" fill="#EDEDEF"/>
+  <rect x="216" y="128" width="80" height="256" fill="#EDEDEF"/>
+  <rect x="64" y="216" width="384" height="56" fill="#5B86FF"/>
+  <rect x="216" y="384" width="80" height="56" fill="#D99B38"/>
   </g>
-  <text x="310" y="178" font-family="'IBM Plex Mono', 'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="60" letter-spacing="7" fill="#E8E8EC">tabloom</text>
-  <text x="316" y="216" font-family="'IBM Plex Mono', 'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14.5" letter-spacing="3.2" fill="rgba(232,232,236,0.38)">YOUR REAL BROWSER, YOUR SESSIONS, FOR ANY AI AGENT</text>
-  <line x1="72" y1="252" x2="1207" y2="252" stroke="#303032" stroke-width="1"/>
-  <circle cx="82" cy="284" r="4" fill="#6D95FF"/>
-  <text x="104" y="289" font-family="'IBM Plex Mono', 'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="2.6" fill="rgba(232,232,236,0.62)">MCP · ROUTE · STATE · REQUEST · READ · PDF · CODE MODE</text>
-  <text x="1207" y="289" text-anchor="end" font-family="'IBM Plex Mono', 'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="2.6" fill="#E0A53F">AGPL-3.0</text>
+  <text x="271" y="200" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="64" letter-spacing="8" fill="#EDEDEF">tabloom</text>
+  <text x="276" y="232" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13.5" letter-spacing="3" fill="#9A9AA4">your real browser, your sessions · for any agent</text>
+  <line x1="88" y1="272" x2="1192" y2="272" stroke="#2E2E34" stroke-width="1"/>
+  <rect x="88" y="288" width="8" height="8" fill="#D99B38"/>
+  <text x="110" y="297" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12" letter-spacing="2.6" fill="#9A9AA4">ROUTE · STATE · REQUEST · READ · PDF · CODE MODE</text>
+  <text x="1192" y="297" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12" letter-spacing="2.6" fill="#7F7F8A" text-anchor="end">AGPL-3.0</text>
 </svg>
