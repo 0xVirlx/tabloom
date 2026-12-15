@@ -1,0 +1,1 @@
+{"checks": [{"name": "clippy", "cmd": "cargo clippy --workspace --quiet -- -D warnings", "timeout_s": 180, "when": "close"}]}

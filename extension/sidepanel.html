@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>tabloom · panel</title>
+<style>
+  :root {
+    --page: #0d0d0f; --panel: #141416; --card: #19191b; --line: #303032; --line-hi: #424244;
+    --text: #e8e8ec; --muted: rgba(232,232,236,.66); --faint: rgba(232,232,236,.38);
+    --accent: #6d95ff; --amber: #e0a53f; --ok: #5fc98a; --down: #e05f57;
+    --mono: "IBM Plex Mono", "JetBrains Mono", "DejaVu Sans Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 100%; min-width: 320px; background: var(--page); color: var(--text); font: 400 12px/1.55 var(--mono); }
+  header { display: flex; align-items: center; gap: 9px; padding: 13px 14px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--page); z-index: 2; }
+  header b { font: 500 13px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; }
+  header .glyph { color: var(--amber); font-size: 14px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); margin-left: auto; flex: none; }
+  .dot.ok { background: var(--ok); box-shadow: 0 0 8px color-mix(in srgb, var(--ok) 55%, transparent); }
+  .dot.down { background: var(--down); }
+  main { padding: 6px 14px 28px; }
+  h2 { font: 500 10px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin: 24px 0 9px; }
+  h2 span { color: var(--faint); }
+  .card { border: 1px solid var(--line); background: var(--card); padding: 11px 12px; margin-bottom: 8px; }
+  .row { display: flex; align-items: center; gap: 8px; }
+  .tag { font: 500 9px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; border: 1px solid var(--line-hi); color: var(--muted); padding: 4px 6px; flex: none; }
+  .tag.run { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 65%, var(--line)); }
+  .tag.wait { color: var(--amber); border-color: var(--amber); background: color-mix(in srgb, var(--amber) 12%, var(--card)); }
+  .tag.user { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+  .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .url { color: var(--faint); font-size: 10.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 3px; }
+  .hint { color: var(--faint); font-size: 10.5px; margin: 4px 0 0; }
+  .warn { color: var(--amber); }
+  button { background: var(--card); border: 1px solid var(--line); border-radius: 0; color: var(--text);
+    font: 500 9px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; padding: 7px 9px; cursor: pointer; flex: none; }
+  button:hover { border-color: var(--line-hi); }
+  button.primary { border-color: var(--amber); color: var(--amber); background: color-mix(in srgb, var(--amber) 10%, var(--card)); }
+  button.danger:hover { border-color: var(--down); color: var(--down); }
+  .actions { display: flex; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
+  .handoff { border-color: color-mix(in srgb, var(--amber) 70%, var(--line)); }
+  .handoff .message { color: var(--text); margin: 6px 0 10px; font-size: 12px; }
+  #demonstrate { border-color: color-mix(in srgb, var(--amber) 50%, var(--line)); }
+  #demonstrate .name { color: var(--muted); }
+  .tools { display: grid; grid-template-columns: 84px 1fr; gap: 5px 10px; font-size: 11px; }
+  .tools b { color: var(--accent); font-weight: 500; }
+  .tools span { color: var(--muted); }
+  code { color: var(--amber); }
+  footer { color: var(--faint); font-size: 10px; margin-top: 24px; border-top: 1px solid var(--line); padding-top: 12px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header><span class="glyph">◆</span><b>tabloom</b><span id="dot" class="dot"></span></header>
+<main>
+  <h2>current tab / agent target</h2>
+  <div class="card" id="focus"></div>
+
+  <h2 id="handoffs-heading" hidden>needs you <span id="handoffs-count"></span></h2>
+  <div id="handoffs"></div>
+  <p class="hint" id="handoffs-hint" hidden>Only "Continue" closes the handoff: the relay receives it as your click. "Cancel" gives the tab back to you and the agent stops using it.</p>
+
+  <div class="card" id="demonstrate">
+    <div class="row"><span class="tag" id="demonstrate-tag">idle</span><span class="name" id="demonstrate-tab">—</span></div>
+    <p class="hint" id="demonstrate-hint">No demonstration is running.</p>
+  </div>
+
+  <h2>agent tabs <span id="count"></span></h2>
+  <div id="tabs"></div>
+
+  <h2>tools (MCP)</h2>
+  <div class="card tools">
+    <b>page</b><span>snapshot · click · fill · type · press · scroll · eval</span>
+    <b>reading</b><span>find · read_page · read_all · text · html · pdf</span>
+    <b>network</b><span>route · state · request</span>
+    <b>capture</b><span>screenshot · screenshot_diff · network · console</span>
+    <b>control</b><span>handoff · demonstrate · navigate · tabs</span>
+  </div>
+  <p class="hint">The full catalogue and its schemas: <code>tabloom tools</code>.</p>
+
+  <h2>per-host permissions</h2>
+  <div class="card" id="hosts"></div>
+
+  <footer>Agent tabs never steal focus: this panel is where you watch them and take them back. Only "Open tab" brings one to the front, and only when you press it.</footer>
+</main>
+<script type="module" src="sidepanel.js"></script>
+</body>
+</html>

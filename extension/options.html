@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>tabloom · options</title>
+<style>
+  :root {
+    --page: #0d0d0f; --panel: #141416; --card: #19191b; --line: #303032; --line-hi: #424244;
+    --text: #e8e8ec; --muted: rgba(232,232,236,.66); --faint: rgba(232,232,236,.38);
+    --accent: #6d95ff; --amber: #e0a53f; --ok: #5fc98a; --down: #e05f57;
+    --mono: "IBM Plex Mono", "JetBrains Mono", "DejaVu Sans Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 400 13px/1.55 var(--mono); }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 28px 64px; }
+  .kicker { color: var(--muted); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+  h1 { font: 500 26px/1.2 var(--mono); letter-spacing: .12em; margin: 10px 0 4px; }
+  h2 { font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin: 34px 0 12px; }
+  p { color: var(--muted); }
+  .panel { border: 1px solid var(--line); background: var(--panel); padding: 20px; margin-top: 18px; }
+  .card { border: 1px solid var(--line); background: var(--card); padding: 14px 16px; }
+  .state { display: flex; align-items: center; gap: 9px; font-size: 12px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
+  .dot.ok { background: var(--ok); box-shadow: 0 0 8px color-mix(in srgb, var(--ok) 55%, transparent); }
+  .dot.down { background: var(--down); box-shadow: 0 0 8px color-mix(in srgb, var(--down) 55%, transparent); }
+  label { display: block; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); margin-bottom: 8px; }
+  input {
+    width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 0; color: var(--text);
+    font: 500 20px/1 var(--mono); letter-spacing: .32em; padding: 14px 16px; text-transform: uppercase;
+  }
+  input:focus, select:focus { outline: none; border-color: var(--accent); }
+  select { background: var(--card); border: 1px solid var(--line); color: var(--text); font: 400 12px/1.4 var(--mono); padding: 7px 9px; }
+  .row { display: flex; gap: 10px; margin-top: 12px; }
+  button {
+    background: var(--card); border: 1px solid var(--line); border-radius: 0; color: var(--text);
+    font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; padding: 12px 16px; cursor: pointer;
+  }
+  button.primary { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--card)); }
+  button:hover { border-color: var(--line-hi); }
+  button.primary:hover { background: color-mix(in srgb, var(--accent) 18%, var(--card)); }
+  .hint { color: var(--faint); font-size: 11.5px; margin-top: 12px; }
+  .kv { display: grid; grid-template-columns: 130px 1fr; gap: 6px 12px; font-size: 12px; }
+  .kv span:nth-child(odd) { color: var(--faint); }
+  code { color: var(--amber); }
+  .sep { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
+  h2 small { color: var(--faint); font-size: 9.5px; letter-spacing: .12em; margin-left: 8px; }
+  h2 small.on { color: var(--accent); }
+  details { margin-top: 34px; }
+  summary { font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); cursor: pointer; }
+  summary::marker { color: var(--faint); }
+  details[open] summary { color: var(--text); }
+  select:disabled { color: var(--faint); border-style: dashed; }
+  .fixed { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">tabloom · your real browser, for agents</div>
+  <h1>connection</h1>
+  <p>This extension lends your browser to the tabloom relay running on this machine. Nothing leaves it: the socket is to <code>127.0.0.1</code>.</p>
+
+  <h2>automatic pairing <small id="auto-tag" class="on">primary mode</small></h2>
+  <div class="panel">
+    <div class="state"><span id="dot" class="dot"></span><span id="state-text">checking…</span></div>
+    <hr class="sep">
+    <div class="kv">
+      <span>port</span><span id="port">—</span>
+      <span>version</span><span id="version">—</span>
+      <span>id</span><span id="id">—</span>
+      <span>error</span><span id="error">—</span>
+    </div>
+    <div class="row">
+      <button class="primary" id="auto">reconnect / auto-pair</button>
+    </div>
+    <div class="hint">There is nothing to type: <code>tabloom install</code> registers this browser's native host and, when the extension loads, that host mints a token for this profile. This button forgets the saved token and pairs again the same way: press it if the relay rejected the browser or if you reinstalled tabloom. If the native host is not registered, the button says so and the manual pairing below still works.</div>
+  </div>
+
+  <details>
+    <summary>Manual pairing / remote relay (recovery)</summary>
+    <div class="panel">
+      <label for="code">code from <code>tabloom pair</code></label>
+      <input id="code" placeholder="XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="9">
+      <div class="row">
+        <button id="connect">connect with the code</button>
+        <button id="reset">forget token and reconnect</button>
+      </div>
+      <div class="hint">Plan B: a browser on another machine, or one that cannot use the native host. The code expires after 10 minutes and works once; paste it here and press "connect with the code".</div>
+    </div>
+  </details>
+
+  <h2>settings</h2>
+  <div class="panel">
+    <div class="kv" style="grid-template-columns:190px 1fr;align-items:center">
+      <label for="s-agentCursor" style="margin:0">cursor on the page</label>
+      <select id="s-agentCursor" data-setting="agentCursor"><option value="on">visible</option><option value="off">hidden</option></select>
+      <label for="s-humanInput" style="margin:0">human input</label>
+      <select id="s-humanInput" data-setting="humanInput"><option value="on">on</option><option value="off">off (faster)</option></select>
+      <label for="s-grouping" style="margin:0">tab group</label>
+      <select id="s-grouping" data-setting="grouping"><option value="shared">one tabloom group</option><option value="session">one per session</option><option value="none">no group</option></select>
+      <label for="s-window" style="margin:0">where to open</label>
+      <select id="s-window" data-setting="window"><option value="current">this window</option><option value="separate">separate window</option></select>
+      <label for="s-idleMinutes" style="margin:0">close idle tabs</label>
+      <select id="s-idleMinutes" data-setting="idleMinutes"><option value="10">10 min</option><option value="30">30 min</option><option value="60">60 min</option><option value="never">never</option></select>
+      <label for="s-handoffNotifications" style="margin:0">handoff notifications</label>
+      <select id="s-handoffNotifications" data-setting="handoffNotifications"><option value="recording">only while recording</option><option value="always">always</option></select>
+    </div>
+    <div class="hint" id="settings-note">Changes apply as soon as you pick them. The relay can fix some of them through its environment: that value wins and cannot be changed here.</div>
+  </div>
+
+  <h2>what it does and what it does not</h2>
+  <div class="card">
+    <p style="margin:0">Once connected, an agent can open and close tabs, read the page, intercept requests with <code>route</code>, read and write cookies and storage with <code>state</code>, and ask you for the browser with <code>handoff</code> when a login or a captcha is needed. It cannot close your browser, wipe your cookies or open internal pages: the relay blocks that.</p>
+  </div>
+</main>
+<script type="module" src="options.js"></script>
+</body>
+</html>

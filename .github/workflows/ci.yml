@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build-and-test:
+    name: Build and test workspace
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Install Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build workspace
+        run: cargo build --workspace
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Install Chromium headless shell for tests
+        run: npx --yes playwright@latest install --with-deps chromium-headless-shell
+
+      - name: Verify Chromium binary exists
+        run: |
+          set -e
+          binary=$(find "$HOME/.cache/ms-playwright" -type f -name chrome-headless-shell -executable | head -1)
+          if [ -z "$binary" ]; then
+            echo "error: chrome-headless-shell not found under ~/.cache/ms-playwright"
+            exit 1
+          fi
+          echo "found chromium binary: $binary"
+          ls -l "$binary"
+
+      - name: Test workspace
+        run: |
+          set -e
+          mkdir -p target/ci-logs
+          cargo test --workspace 2>&1 | tee target/ci-logs/test-output.log
+        timeout-minutes: 30
+
+      - name: Verify Chromium tests ran (not skipped)
+        run: |
+          set -e
+          if grep -qE 'skipping: no Chromium found|no Chromium found; skipping' target/ci-logs/test-output.log; then
+            echo "error: chromium tests were skipped because the browser was not found"
+            exit 1
+          fi
+          echo "chromium tests did not skip"
+
+      # The handshake test needs a live relay of its own and a one-time pairing code; both come
+      # from the binary under an isolated state dir and a pinned port.
+      - name: Extension handshake test
+        run: |
+          set -e
+          export TABLOOM_HOME="$RUNNER_TEMP/tabloom-ci"
+          export TABLOOM_PORT=19771
+          mkdir -p "$TABLOOM_HOME"
+          code=$(./target/debug/tabloom pair --wait-seconds 1 2>&1 | sed -n 's/^Pairing code: //p' | head -1)
+          if [ -z "$code" ]; then
+            echo "error: the relay printed no pairing code"
+            exit 1
+          fi
+          node extension/test/handshake.mjs --code "$code" --port 19771
+
+      - name: Upload test log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-output
+          path: target/ci-logs/test-output.log

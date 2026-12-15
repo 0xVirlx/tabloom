@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="tabloom">
+  <rect width="512" height="512" fill="#0D0D0F"/>
+  <rect x="60" y="60" width="392" height="392" fill="none" stroke="#E8E8EC" stroke-width="44"/>
+  <line x1="60" y1="168" x2="452" y2="168" stroke="#E8E8EC" stroke-width="40"/>
+  <rect x="104" y="212" width="196" height="196" fill="#6D95FF"/>
+  <rect x="300" y="212" width="104" height="196" fill="#E0A53F"/>
+</svg>

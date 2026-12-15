@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>tabloom</title>
+<style>
+  :root {
+    --page: #0d0d0f; --panel: #141416; --card: #19191b; --line: #303032; --line-hi: #424244;
+    --text: #e8e8ec; --muted: rgba(232,232,236,.66); --faint: rgba(232,232,236,.38);
+    --accent: #6d95ff; --amber: #e0a53f; --ok: #5fc98a; --down: #e05f57;
+    --mono: "IBM Plex Mono", "JetBrains Mono", "DejaVu Sans Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 296px; background: var(--page); color: var(--text); font: 400 12px/1.5 var(--mono); }
+  header { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  header b { font: 500 13px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; }
+  header .glyph { color: var(--amber); font-size: 12px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); margin-left: auto; flex: none; }
+  .dot.ok { background: var(--ok); box-shadow: 0 0 8px color-mix(in srgb, var(--ok) 55%, transparent); }
+  .dot.warn { background: var(--amber); }
+  .dot.down { background: var(--down); }
+  main { padding: 12px 14px 16px; }
+  .state { border: 1px solid var(--line); background: var(--panel); padding: 10px 12px; }
+  .state .word { font: 500 15px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+  .state .word.ok { color: var(--ok); }
+  .state .word.warn { color: var(--amber); }
+  .state .word.down { color: var(--down); }
+  .state .sub { color: var(--faint); font-size: 10.5px; margin-top: 6px; overflow-wrap: anywhere; }
+  .lines { margin: 10px 0 0; }
+  .line { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); padding: 3px 0; }
+  .line span:last-child { color: var(--text); }
+  .line span.hot { color: var(--amber); }
+  p { color: var(--muted); margin: 8px 0 0; font-size: 11px; overflow-wrap: anywhere; }
+  p.warn { color: var(--amber); }
+  button {
+    width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 0; color: var(--text);
+    font: 500 10px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; padding: 10px; cursor: pointer;
+  }
+  button:hover { border-color: var(--line-hi); }
+  button.primary { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--card)); }
+  button.primary:hover { background: color-mix(in srgb, var(--accent) 18%, var(--card)); }
+  button.danger { border-color: color-mix(in srgb, var(--down) 60%, var(--line)); color: var(--down); }
+  button.danger:hover { border-color: var(--down); background: color-mix(in srgb, var(--down) 12%, var(--card)); }
+  button:disabled { color: var(--faint); border-color: var(--line); cursor: default; }
+  .stack { display: grid; gap: 7px; margin-top: 12px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 7px; }
+  .sep { border: 0; border-top: 1px solid var(--line); margin: 13px 0 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header><span class="glyph">◆</span><b>tabloom</b><span id="dot" class="dot"></span></header>
+<main>
+  <div class="state">
+    <div class="word" id="word">…</div>
+    <div class="sub" id="sub">checking the relay</div>
+  </div>
+
+  <div class="lines">
+    <div class="line"><span>port</span><span id="port">—</span></div>
+    <div class="line"><span>agent tabs</span><span id="agent">0</span></div>
+    <div class="line"><span>needs you</span><span id="handoffs">—</span></div>
+    <div class="line"><span>version</span><span id="version">—</span></div>
+  </div>
+
+  <p class="warn" id="note" hidden></p>
+
+  <div class="stack">
+    <button class="primary" id="lend">lend current tab</button>
+    <button id="panel">open panel</button>
+    <button class="danger" id="stop">stop everything</button>
+  </div>
+  <div class="pair">
+    <button id="reconnect">reconnect</button>
+    <button id="options">options</button>
+  </div>
+</main>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

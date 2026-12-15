@@ -1,0 +1,22 @@
+{
+  "name": "tabloom",
+  "description": "tabloom: your real browser, with your existing sessions, exposed to any AI agent. Relay and MCP server.",
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "bin": {
+    "tabloom": "dist/cli.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0xVirlx/tabloom.git"
+  },
+  "publishConfig": {
+    "access": "private"
+  }
+}

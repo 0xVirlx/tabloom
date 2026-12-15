@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "tabloom",
+  "version": "0.1.0",
+  "description": "Hands your browser to the agent: real tabs, sessions and cookies, over CDP.",
+  "minimum_chrome_version": "125",
+  "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEJiMKI8bs6lbbrEupp3gPQI/E1Zsg+kM5C3nAaXYxMqdehiNRZFZajvlH+rIgJTJltgY+5xvdhh9Gru7NDQcrPg==",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "tabloom",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["debugger", "tabs", "tabGroups", "sidePanel", "storage", "activeTab", "alarms", "nativeMessaging"],
+  "host_permissions": ["<all_urls>"]
+}
